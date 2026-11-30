@@ -56,6 +56,7 @@ Designed to run (mostly headless) on small systems like a Raspberry Pi Zero.
 > | hcxpcapngtool | Tool to convert raw PCAPNG files to Hashcat and JtR readable formats. (hcxtools)                      |
 > | hcxhashtool   | Tool to filter hashes from HC22000 files based on user input. (hcxtools)                              |
 > | hcxpsktool    | Tool to get weak PSK candidates from HC22000 files. (hcxtools)                                        |
+> | hcxpottool    | Tool to calculate/verify hashcat pot files and hashcat out files                                      |
 > | hcxeiutool    | Tool to calculate wordlists based off ESSIDs gathered. (hcxtools)                                     |
 > | Hashcat/JtR   | Third party tools used to infer PSK from HC22000 hash files.                                          |
 >
@@ -88,8 +89,8 @@ However, if you have that knowledge this tools can do magic.
 - libpcap and libpcap-dev (If internal BPF compiler has been enabled.)
 - Raspberry Pi A, B, A+, B+, Zero (WH). (Recommended: Zero or A+, because of a very low power consumption), but notebooks and desktops will work as well.
 - GPIO hardware mod recommended (push button and LED) on Raspberry Pi
-- To allow 5/6/7GHz packet injection, it is mandatory to uncomment a regulatory domain that support this: /etc/conf.d/wireless-regdom 
-- Make sure that the version of hcxdumptool always fits to the version of hcxpcapngtool 
+- To allow 5/6/7GHz packet injection, it is mandatory to uncomment a [regulatory domain](/etc/conf.d/wireless-regdom) that support this. 
+- Make sure that the version of hcxdumptool (and of hashcat) always fits to the version of hcxpcapngtool 
 
 ### Install Guide
 
