@@ -80,7 +80,7 @@ However, if you have that knowledge this tools can do magic.
 - Detailed knowledge of Linux.
 - Detailed knowledge of filter procedures. (Berkeley Packet Filter, capture filter, display filter, etc.)
 - Detailed knowledge of Boolean Operators.
-- Operating system: Linux (latest longterm or stable [kernel](https://www.kernel.org), mandatory >= 5.15)
+- Operating system: Linux (latest longterm or stable [kernel](https://www.kernel.org), mandatory >= 6.1)
 - Recommended distribution: [Arch Linux](https://archlinux.org/) (notebooks and desktop systems), [OpenWRT](https://openwrt.org/) (small systems like Raspberry Pi, WiFi router)
 - WLAN device chipset must be able to run in monitor mode.
 - WLAN device driver *must* support monitor and full frame injection mode.
