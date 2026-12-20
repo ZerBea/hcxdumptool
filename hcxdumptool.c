@@ -3262,13 +3262,13 @@ if(ieee82011len <= MAC_SIZE_RTS) return;
 macfrx = (ieee80211_mac_t*)ieee82011ptr;
 if((macfrx->from_ds == 1) && (macfrx->to_ds == 1))
 	{
-	if(payloadlen < MAC_SIZE_LONG) return;
+	if(ieee82011len < MAC_SIZE_LONG) return;
 	payloadptr = ieee82011ptr + MAC_SIZE_LONG;
 	payloadlen = ieee82011len - MAC_SIZE_LONG;
 	}
 else
 	{
-	if(payloadlen < MAC_SIZE_NORM) return;
+	if(ieee82011len < MAC_SIZE_NORM) return;
 	payloadptr = ieee82011ptr + MAC_SIZE_NORM;
 	payloadlen = ieee82011len - MAC_SIZE_NORM;
 	}
@@ -3420,15 +3420,15 @@ if(ieee82011len <= MAC_SIZE_RTS) return;
 macfrx = (ieee80211_mac_t*)ieee82011ptr;
 if((macfrx->from_ds == 1) && (macfrx->to_ds == 1))
 	{
-	if(payloadlen < MAC_SIZE_LONG) return;
-	payloadptr = ieee82011ptr +MAC_SIZE_LONG;
-	payloadlen = ieee82011len -MAC_SIZE_LONG;
+	if(ieee82011len < MAC_SIZE_LONG) return;
+	payloadptr = ieee82011ptr + MAC_SIZE_LONG;
+	payloadlen = ieee82011len - MAC_SIZE_LONG;
 	}
 else
 	{
-	if(payloadlen < MAC_SIZE_NORM) return;
-	payloadptr = ieee82011ptr +MAC_SIZE_NORM;
-	payloadlen = ieee82011len -MAC_SIZE_NORM;
+	if(ieee82011len < MAC_SIZE_NORM) return;
+	payloadptr = ieee82011ptr + MAC_SIZE_NORM;
+	payloadlen = ieee82011len - MAC_SIZE_NORM;
 	}
 clock_gettime(CLOCK_REALTIME, &tspecakt);
 tsakt = ((u64)tspecakt.tv_sec * TSSECOND1) + tspecakt.tv_nsec;
