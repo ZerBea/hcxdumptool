@@ -2332,7 +2332,8 @@ static ieee80211_reassoc_req_t *reassociationrequest;
 static u16 reassociationrequestlen;
 
 reassociationrequest = (ieee80211_reassoc_req_t*)payloadptr;
-if((reassociationrequestlen = payloadlen - IEEE80211_REASSOCIATIONREQUEST_SIZE) < IEEE80211_IETAG_SIZE) return;
+if(payloadlen < (IEEE80211_REASSOCIATIONREQUEST_SIZE + IEEE80211_IETAG_SIZE)) return;
+reassociationrequestlen = payloadlen - IEEE80211_REASSOCIATIONREQUEST_SIZE;
 for(i = 0; i < CALIST_MAX - 1; i++)
 	{
 	if((calist + i)->tsakt == 0) break;
@@ -2438,7 +2439,8 @@ static ieee80211_assoc_req_t *associationrequest;
 static u16 associationrequestlen;
 
 associationrequest = (ieee80211_assoc_req_t*)payloadptr;
-if((associationrequestlen = payloadlen - IEEE80211_ASSOCIATIONREQUEST_SIZE) < IEEE80211_IETAG_SIZE) return;
+if(payloadlen < (IEEE80211_ASSOCIATIONREQUEST_SIZE + IEEE80211_IETAG_SIZE)) return;
+associationrequestlen = payloadlen - IEEE80211_ASSOCIATIONREQUEST_SIZE;
 for(i = 0; i < CALIST_MAX - 1; i++)
 	{
 	if((calist + i)->tsakt == 0) break;
@@ -2805,7 +2807,8 @@ static u16 proberequestlen;
 static ieee80211_ietag_t *essid;
 
 proberequest = (ieee80211_proberequest_t*)payloadptr;
-if((proberequestlen = payloadlen - IEEE80211_PROBEREQUEST_SIZE) < IEEE80211_IETAG_SIZE) return;
+if(payloadlen < (IEEE80211_PROBEREQUEST_SIZE + IEEE80211_IETAG_SIZE)) return;
+proberequestlen = payloadlen - IEEE80211_PROBEREQUEST_SIZE;
 if((essid = get_tag(TAG_SSID, proberequestlen, proberequest->ie)) == NULL) return;
 if(essid->len > ESSID_MAX) return;
 
@@ -2970,7 +2973,8 @@ static ieee80211_beacon_proberesponse_t *proberesponse;
 static u16 proberesponselen;
 
 proberesponse = (ieee80211_beacon_proberesponse_t*)payloadptr;
-if((proberesponselen = payloadlen - IEEE80211_BEACON_SIZE) < IEEE80211_IETAG_SIZE) return;
+if(payloadlen < (IEEE80211_PROBERESPONSE_SIZE + IEEE80211_IETAG_SIZE)) return;
+proberesponselen = payloadlen - IEEE80211_PROBERESPONSE_SIZE;
 for(i = 0; i < APLIST_MAX - 1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;
@@ -3024,7 +3028,8 @@ static ieee80211_beacon_proberesponse_t *proberesponse;
 static u16 proberesponselen;
 
 proberesponse = (ieee80211_beacon_proberesponse_t*)payloadptr;
-if((proberesponselen = payloadlen - IEEE80211_BEACON_SIZE) < IEEE80211_IETAG_SIZE) return;
+if(payloadlen < (IEEE80211_PROBERESPONSE_SIZE + IEEE80211_IETAG_SIZE)) return;
+proberesponselen = payloadlen - IEEE80211_PROBERESPONSE_SIZE;
 for(i = 0; i < APLIST_MAX - 1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;
@@ -3091,7 +3096,8 @@ static ieee80211_beacon_proberesponse_t *beacon;
 static u16 beaconlen;
 
 beacon = (ieee80211_beacon_proberesponse_t*)payloadptr;
-if((beaconlen = payloadlen - IEEE80211_BEACON_SIZE) < IEEE80211_IETAG_SIZE) return;
+if(payloadlen < (IEEE80211_BEACON_SIZE + IEEE80211_IETAG_SIZE)) return;
+beaconlen = payloadlen - IEEE80211_BEACON_SIZE;
 for(i = 0; i < APLIST_MAX - 1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;
@@ -3130,7 +3136,8 @@ static ieee80211_beacon_proberesponse_t *beacon;
 static u16 beaconlen;
 
 beacon = (ieee80211_beacon_proberesponse_t*)payloadptr;
-if((beaconlen = payloadlen - IEEE80211_BEACON_SIZE) < IEEE80211_IETAG_SIZE) return;
+if(payloadlen < (IEEE80211_BEACON_SIZE + IEEE80211_IETAG_SIZE)) return;
+beaconlen = payloadlen - IEEE80211_BEACON_SIZE;
 for(i = 0; i < APLIST_MAX - 1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;
@@ -3255,13 +3262,15 @@ if(ieee82011len <= MAC_SIZE_RTS) return;
 macfrx = (ieee80211_mac_t*)ieee82011ptr;
 if((macfrx->from_ds == 1) && (macfrx->to_ds == 1))
 	{
-	payloadptr = ieee82011ptr +MAC_SIZE_LONG;
-	payloadlen = ieee82011len -MAC_SIZE_LONG;
+	if(payloadlen < MAC_SIZE_LONG) return;
+	payloadptr = ieee82011ptr + MAC_SIZE_LONG;
+	payloadlen = ieee82011len - MAC_SIZE_LONG;
 	}
 else
 	{
-	payloadptr = ieee82011ptr +MAC_SIZE_NORM;
-	payloadlen = ieee82011len -MAC_SIZE_NORM;
+	if(payloadlen < MAC_SIZE_NORM) return;
+	payloadptr = ieee82011ptr + MAC_SIZE_NORM;
+	payloadlen = ieee82011len - MAC_SIZE_NORM;
 	}
 clock_gettime(CLOCK_REALTIME, &tspecakt);
 tsakt = ((u64)tspecakt.tv_sec * TSSECOND1) + tspecakt.tv_nsec;
@@ -3291,6 +3300,7 @@ else if(macfrx->type == IEEE80211_FTYPE_DATA)
 	{
 	if((macfrx->subtype &IEEE80211_STYPE_QOS_DATA) == IEEE80211_STYPE_QOS_DATA)
 		{
+		if(payloadlen < IEEE80211_QOS_SIZE) return;
 		payloadptr += IEEE80211_QOS_SIZE;
 		payloadlen -= IEEE80211_QOS_SIZE;
 		}
@@ -3410,11 +3420,13 @@ if(ieee82011len <= MAC_SIZE_RTS) return;
 macfrx = (ieee80211_mac_t*)ieee82011ptr;
 if((macfrx->from_ds == 1) && (macfrx->to_ds == 1))
 	{
+	if(payloadlen < MAC_SIZE_LONG) return;
 	payloadptr = ieee82011ptr +MAC_SIZE_LONG;
 	payloadlen = ieee82011len -MAC_SIZE_LONG;
 	}
 else
 	{
+	if(payloadlen < MAC_SIZE_NORM) return;
 	payloadptr = ieee82011ptr +MAC_SIZE_NORM;
 	payloadlen = ieee82011len -MAC_SIZE_NORM;
 	}
