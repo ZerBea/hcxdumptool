@@ -947,6 +947,7 @@ if(__hcx16le(rth->it_len) > packetlen)
 	errorcount++;
 	return;
 	}
+if(packetlen < __hcx16le(rth->it_len)) return;
 ieee82011ptr = packetptr + __hcx16le(rth->it_len);
 ieee82011len = packetlen - __hcx16le(rth->it_len);
 if(ieee82011len <= MAC_SIZE_NORM) return;
