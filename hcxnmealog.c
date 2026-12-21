@@ -867,6 +867,9 @@ static ieee80211_beacon_proberesponse_t *beacon;
 static u16 beaconlen;
 static u16 twret;
 
+if(payloadlen < (IEEE80211_BEACON_SIZE + IEEE80211_IETAG_SIZE)) return;
+beaconlen = payloadlen - IEEE80211_BEACON_SIZE;
+beacon = (ieee80211_beacon_proberesponse_t*)payloadptr;
 clock_gettime(CLOCK_REALTIME, &tspecakt);
 rssi = get_radiotapfield(__hcx16le(rth->it_len));
 if(tspecakt.tv_sec != tspecnmea.tv_sec) return;
@@ -875,9 +878,6 @@ if(lon == 0) return;
 if(lat == 0) return;
 if(rssi == 0) return;
 twret = 0;
-beacon = (ieee80211_beacon_proberesponse_t*)payloadptr;
-if(payloadlen < (IEEE80211_BEACON_SIZE + IEEE80211_IETAG_SIZE)) return;
-beaconlen = payloadlen - IEEE80211_BEACON_SIZE;
 for(i = 0; i < APLIST_MAX -1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;

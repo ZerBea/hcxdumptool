@@ -1,3 +1,22 @@
+21.12.2026
+==========
+release v8.1.1
+
+hcxdumptool: fixed global-buffer-overflow in process_packet()
+hcxdumptool: fixed global-buffer-overflow in process_packet_rcascant()
+hcxdumptool: fixed global-buffer-overflow in process80211associationrequest()
+hcxdumptool: fixed global-buffer-overflow in process80211beacon()
+hcxdumptool: fixed global-buffer-overflow in process80211beacon_rcascan()
+hcxdumptool: fixed global-buffer-overflow in process80211proberequest()
+hcxdumptool: fixed global-buffer-overflow in process80211proberesponse()
+hcxdumptool: fixed global-buffer-overflow in process80211proberesponse_rcascan()
+hcxdumptool: fixed global-buffer-overflow in process80211reassociationrequest()
+hcxdumptool: fixed global-buffer-overflow in process80211reassociationresponse()
+
+hcxnmealog; fixed global-buffer-overflow in process_packet()
+hcxnmealog; fixed global-buffer-overflow in process80211beacon_proberesponse
+
+
 30.11.2026
 ==========
 release v8.1.0 following hashcat v8.1.0 and hcxtools v8.1.0

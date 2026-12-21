@@ -1,5 +1,5 @@
-PRODUCTION		:= 0
-PRODUCTION_VERSION	:= 8.1.0
+PRODUCTION		:= 1
+PRODUCTION_VERSION	:= 8.1.1
 PRODUCTION_YEAR		:= 2026
 
 ifeq ($(PRODUCTION),1)
@@ -18,7 +18,7 @@ CC		?= gcc
 CFLAGS		?= -O3 -Wall -Wextra -Wpedantic -Wstrict-prototypes -Wunused-function
 CFLAGS		+= -std=gnu99
 # uncomment to enable DEBUG symbols
-#CFLAGS		+= -ggdb -fsanitize=address
+#FLAGS		+= -ggdb -fsanitize=address
 DEFS		= -DVERSION_TAG=\"$(VERSION_TAG)\" -DVERSION_YEAR=\"$(VERSION_YEAR)\"
 # comment to disable STATUS display (headless operation)
 DEFS		+= -DHCXSTATUSOUT

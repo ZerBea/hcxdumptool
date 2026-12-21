@@ -1962,13 +1962,13 @@ static inline __attribute__((always_inline)) void process80211reassociationrespo
 static size_t i;
 static ieee80211_assoc_or_reassoc_resp_t *capa;
 
+if(payloadlen < IEEE80211_REASSOCIATIONRESPONSE_SIZE) return;
 if(memcmp(macbc, macfrx->addr1, ETH_ALEN) == 0)
 	{
 	writeepb();
 	return;
 	}
 capa = (ieee80211_assoc_or_reassoc_resp_t*)payloadptr;
-if(payloadlen < IEEE80211_REASSOCIATIONRESPONSE_SIZE) return;
 for(i = 0; i < APLIST_MAX - 1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;
@@ -2020,13 +2020,13 @@ static inline __attribute__((always_inline)) void process80211associationrespons
 static size_t i;
 static ieee80211_assoc_or_reassoc_resp_t *capa;
 
+if(payloadlen < IEEE80211_ASSOCIATIONRESPONSE_SIZE) return;
 if(memcmp(macbc, macfrx->addr1, ETH_ALEN) == 0)
 	{
 	writeepb();
 	return;
 	}
 capa = (ieee80211_assoc_or_reassoc_resp_t*)payloadptr;
-if(payloadlen < IEEE80211_ASSOCIATIONRESPONSE_SIZE) return;
 for(i = 0; i < APLIST_MAX - 1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;
@@ -2331,9 +2331,9 @@ static size_t i;
 static ieee80211_reassoc_req_t *reassociationrequest;
 static u16 reassociationrequestlen;
 
-reassociationrequest = (ieee80211_reassoc_req_t*)payloadptr;
 if(payloadlen < (IEEE80211_REASSOCIATIONREQUEST_SIZE + IEEE80211_IETAG_SIZE)) return;
 reassociationrequestlen = payloadlen - IEEE80211_REASSOCIATIONREQUEST_SIZE;
+reassociationrequest = (ieee80211_reassoc_req_t*)payloadptr;
 for(i = 0; i < CALIST_MAX - 1; i++)
 	{
 	if((calist + i)->tsakt == 0) break;
@@ -2438,9 +2438,9 @@ static size_t i;
 static ieee80211_assoc_req_t *associationrequest;
 static u16 associationrequestlen;
 
-associationrequest = (ieee80211_assoc_req_t*)payloadptr;
 if(payloadlen < (IEEE80211_ASSOCIATIONREQUEST_SIZE + IEEE80211_IETAG_SIZE)) return;
 associationrequestlen = payloadlen - IEEE80211_ASSOCIATIONREQUEST_SIZE;
+associationrequest = (ieee80211_assoc_req_t*)payloadptr;
 for(i = 0; i < CALIST_MAX - 1; i++)
 	{
 	if((calist + i)->tsakt == 0) break;
@@ -2534,8 +2534,8 @@ static inline __attribute__((always_inline)) void process80211authentication(voi
 size_t i;
 static ieee80211_auth_t *auth;
 
-auth = (ieee80211_auth_t*)payloadptr;
 if(payloadlen < IEEE80211_AUTH_SIZE) return;
+auth = (ieee80211_auth_t*)payloadptr;
 if(auth->algorithm == OPEN_SYSTEM)
 	{
 	if(__hcx16le(auth->sequence) == 1) /* CA request */
@@ -2806,9 +2806,9 @@ static ieee80211_proberequest_t *proberequest;
 static u16 proberequestlen;
 static ieee80211_ietag_t *essid;
 
-proberequest = (ieee80211_proberequest_t*)payloadptr;
 if(payloadlen < (IEEE80211_PROBEREQUEST_SIZE + IEEE80211_IETAG_SIZE)) return;
 proberequestlen = payloadlen - IEEE80211_PROBEREQUEST_SIZE;
+proberequest = (ieee80211_proberequest_t*)payloadptr;
 if((essid = get_tag(TAG_SSID, proberequestlen, proberequest->ie)) == NULL) return;
 if(essid->len > ESSID_MAX) return;
 
@@ -2972,9 +2972,9 @@ static size_t i;
 static ieee80211_beacon_proberesponse_t *proberesponse;
 static u16 proberesponselen;
 
-proberesponse = (ieee80211_beacon_proberesponse_t*)payloadptr;
 if(payloadlen < (IEEE80211_PROBERESPONSE_SIZE + IEEE80211_IETAG_SIZE)) return;
 proberesponselen = payloadlen - IEEE80211_PROBERESPONSE_SIZE;
+proberesponse = (ieee80211_beacon_proberesponse_t*)payloadptr;
 for(i = 0; i < APLIST_MAX - 1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;
@@ -3027,9 +3027,9 @@ static size_t i;
 static ieee80211_beacon_proberesponse_t *proberesponse;
 static u16 proberesponselen;
 
-proberesponse = (ieee80211_beacon_proberesponse_t*)payloadptr;
 if(payloadlen < (IEEE80211_PROBERESPONSE_SIZE + IEEE80211_IETAG_SIZE)) return;
 proberesponselen = payloadlen - IEEE80211_PROBERESPONSE_SIZE;
+proberesponse = (ieee80211_beacon_proberesponse_t*)payloadptr;
 for(i = 0; i < APLIST_MAX - 1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;
@@ -3095,9 +3095,9 @@ static size_t i;
 static ieee80211_beacon_proberesponse_t *beacon;
 static u16 beaconlen;
 
-beacon = (ieee80211_beacon_proberesponse_t*)payloadptr;
 if(payloadlen < (IEEE80211_BEACON_SIZE + IEEE80211_IETAG_SIZE)) return;
 beaconlen = payloadlen - IEEE80211_BEACON_SIZE;
+beacon = (ieee80211_beacon_proberesponse_t*)payloadptr;
 for(i = 0; i < APLIST_MAX - 1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;
@@ -3135,9 +3135,9 @@ static size_t i;
 static ieee80211_beacon_proberesponse_t *beacon;
 static u16 beaconlen;
 
-beacon = (ieee80211_beacon_proberesponse_t*)payloadptr;
 if(payloadlen < (IEEE80211_BEACON_SIZE + IEEE80211_IETAG_SIZE)) return;
 beaconlen = payloadlen - IEEE80211_BEACON_SIZE;
+beacon = (ieee80211_beacon_proberesponse_t*)payloadptr;
 for(i = 0; i < APLIST_MAX - 1; i++)
 	{
 	if((aplist + i)->tsakt == 0) break;
